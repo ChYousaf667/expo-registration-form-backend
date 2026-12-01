@@ -29,12 +29,16 @@ router.get("/", async (req, res) => {
     }
 
     const category = req.query.category?.trim() || "";
+    const subcategory = req.query.subcategory?.trim() || "";
     const status = req.query.status?.trim() || "";
     const search = req.query.search?.trim() || "";
 
     const query = {};
     if (category && VALID_CATEGORIES.includes(category)) {
       query.category = category;
+    }
+    if (subcategory) {
+      query.subcategory = subcategory;
     }
     if (status && VALID_STATUSES.includes(status)) {
       query.status = status;
@@ -48,6 +52,7 @@ router.get("/", async (req, res) => {
         { fullName: regex },
         { email: regex },
         { phone: regex },
+        { subcategory: regex },
         { cityOrUniversity: regex },
       ];
     }
@@ -94,11 +99,12 @@ router.post("/", async (req, res) => {
     const email = req.body?.email?.trim().toLowerCase() || "";
     const phone = req.body?.phone?.trim() || "";
     const category = req.body?.category?.trim() || "";
+    const subcategory = req.body?.subcategory?.trim() || "";
     const experienceLevel = req.body?.experienceLevel?.trim() || "Student";
     const cityOrUniversity = req.body?.cityOrUniversity?.trim() || "";
     const message = req.body?.message?.trim() || "";
 
-    if (!fullName || !email || !phone || !category) {
+    if (!fullName || !email || !phone || !category || !subcategory) {
       return res
         .status(400)
         .json({ error: "Please fill in all required fields." });
@@ -125,6 +131,7 @@ router.post("/", async (req, res) => {
       email,
       phone,
       category,
+      subcategory,
       experienceLevel: safeExperience,
       cityOrUniversity,
       message,
@@ -136,6 +143,7 @@ router.post("/", async (req, res) => {
         id: registration._id,
         fullName: registration.fullName,
         category: registration.category,
+        subcategory: registration.subcategory,
       },
     });
   } catch (error) {

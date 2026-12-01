@@ -23,6 +23,11 @@ const RegistrationSchema = new mongoose.Schema(
       enum: ["Course", "Job", "Internship", "Collaboration", "Project"],
       required: [true, "Application category is required"],
     },
+    subcategory: {
+      type: String,
+      required: [true, "Subcategory selection is required"],
+      trim: true,
+    },
     experienceLevel: {
       type: String,
       enum: [
