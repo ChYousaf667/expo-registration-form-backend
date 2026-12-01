@@ -4,29 +4,29 @@ const RegistrationSchema = new mongoose.Schema(
   {
     fullName: {
       type: String,
-      required: [true, "Full name is required"],
       trim: true,
+      default: "",
     },
     email: {
       type: String,
-      required: [true, "Email address is required"],
       trim: true,
       lowercase: true,
+      default: "",
     },
     phone: {
       type: String,
-      required: [true, "Phone number is required"],
+      required: [true, "WhatsApp / phone number is required"],
       trim: true,
     },
     category: {
       type: String,
       enum: ["Course", "Job", "Internship", "Collaboration", "Project"],
-      required: [true, "Application category is required"],
+      default: "Collaboration",
     },
     subcategory: {
       type: String,
-      required: [true, "Subcategory selection is required"],
       trim: true,
+      default: "",
     },
     experienceLevel: {
       type: String,

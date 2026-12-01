@@ -104,23 +104,22 @@ router.post("/", async (req, res) => {
     const cityOrUniversity = req.body?.cityOrUniversity?.trim() || "";
     const message = req.body?.message?.trim() || "";
 
-    if (!fullName || !email || !phone || !category || !subcategory) {
+    if (!phone) {
       return res
         .status(400)
-        .json({ error: "Please fill in all required fields." });
+        .json({ error: "Please enter your WhatsApp / phone number." });
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res
         .status(400)
         .json({ error: "Please enter a valid email address." });
     }
 
-    if (!VALID_CATEGORIES.includes(category)) {
-      return res
-        .status(400)
-        .json({ error: "Invalid application category selected." });
-    }
+    const safeCategory =
+      category && VALID_CATEGORIES.includes(category)
+        ? category
+        : "Collaboration";
 
     const safeExperience = VALID_EXPERIENCE.includes(experienceLevel)
       ? experienceLevel
@@ -130,7 +129,7 @@ router.post("/", async (req, res) => {
       fullName,
       email,
       phone,
-      category,
+      category: safeCategory,
       subcategory,
       experienceLevel: safeExperience,
       cityOrUniversity,
