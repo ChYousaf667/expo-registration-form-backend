@@ -8,7 +8,7 @@ const registrationsRoutes = require("./routes/registrations");
 const adminRoutes = require("./routes/admin");
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5310;
 
 const allowedOrigins = (process.env.CORS_ORIGINS || "")
   .split(",")

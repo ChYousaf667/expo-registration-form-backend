@@ -20,7 +20,7 @@ const RegistrationSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      enum: ["Course", "Job", "Internship"],
+      enum: ["Course", "Job", "Internship", "Collaboration", "Project"],
       required: [true, "Application category is required"],
     },
     experienceLevel: {

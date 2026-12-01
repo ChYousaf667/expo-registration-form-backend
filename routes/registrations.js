@@ -5,7 +5,13 @@ const { isAdminAuthorized } = require("../middleware/adminAuth");
 
 const router = express.Router();
 
-const VALID_CATEGORIES = ["Course", "Job", "Internship"];
+const VALID_CATEGORIES = [
+  "Course",
+  "Job",
+  "Internship",
+  "Collaboration",
+  "Project",
+];
 const VALID_EXPERIENCE = [
   "Student",
   "Fresh Graduate",
@@ -46,14 +52,23 @@ router.get("/", async (req, res) => {
       ];
     }
 
-    const [registrations, totalAll, courseCount, jobCount, internshipCount] =
-      await Promise.all([
-        Registration.find(query).sort({ createdAt: -1 }).lean(),
-        Registration.countDocuments(),
-        Registration.countDocuments({ category: "Course" }),
-        Registration.countDocuments({ category: "Job" }),
-        Registration.countDocuments({ category: "Internship" }),
-      ]);
+    const [
+      registrations,
+      totalAll,
+      courseCount,
+      jobCount,
+      internshipCount,
+      collaborationCount,
+      projectCount,
+    ] = await Promise.all([
+      Registration.find(query).sort({ createdAt: -1 }).lean(),
+      Registration.countDocuments(),
+      Registration.countDocuments({ category: "Course" }),
+      Registration.countDocuments({ category: "Job" }),
+      Registration.countDocuments({ category: "Internship" }),
+      Registration.countDocuments({ category: "Collaboration" }),
+      Registration.countDocuments({ category: "Project" }),
+    ]);
 
     return res.json({
       registrations,
@@ -62,6 +77,8 @@ router.get("/", async (req, res) => {
         course: courseCount,
         job: jobCount,
         internship: internshipCount,
+        collaboration: collaborationCount,
+        project: projectCount,
       },
     });
   } catch (error) {
